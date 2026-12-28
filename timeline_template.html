@@ -50,9 +50,12 @@
 
         .header h1 {
             font-size: 28px;
-            color: #F6CF46;
+            font-weight: 600;
+            color: #FFFFFF;
             margin-bottom: 10px;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            padding-left: 12px;
+            border-left: 4px solid #008CD1;
+            letter-spacing: 0.3px;
         }
 
         .timeline-info {
@@ -69,7 +72,8 @@
         }
 
         .timeline-info strong {
-            color: #008CD1;
+            color: #FFFFFF;
+            font-weight: 600;
         }
 
         /* Control Panel */
@@ -121,7 +125,7 @@
         }
 
         button.active-speed {
-            background: #F6CF46;
+            background: #FFFFFF;
             color: #061A23;
         }
 
@@ -136,7 +140,7 @@
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #008CD1, #F6CF46);
+            background: linear-gradient(90deg, #008CD1, #84A078);
             width: 0%;
             transition: width 0.3s ease;
             box-shadow: 0 0 10px rgba(0, 140, 209, 0.8);
@@ -184,14 +188,14 @@
 
         .modal-title {
             font-size: 20px;
-            color: #F6CF46;
-            text-shadow: 0 0 10px rgba(246, 207, 70, 0.3);
+            font-weight: 600;
+            color: #FFFFFF;
         }
 
         .close-modal {
             background: none;
             border: none;
-            color: #ff4444;
+            color: #C8C9C7;
             font-size: 28px;
             cursor: pointer;
             padding: 0;
@@ -204,6 +208,7 @@
         }
 
         .close-modal:hover {
+            color: #FFFFFF;
             transform: rotate(90deg);
         }
 
@@ -239,8 +244,8 @@
 
         .mitre-badge {
             display: inline-block;
-            background: #F6CF46;
-            color: #061A23;
+            background: #008CD1;
+            color: #FFFFFF;
             padding: 5px 12px;
             border-radius: 20px;
             font-size: 12px;
@@ -251,8 +256,8 @@
         /* Lateral movement label */
         .lateral-movement-label {
             position: absolute;
-            background: rgba(246, 207, 70, 0.9);
-            color: #061A23;
+            background: rgba(0, 140, 209, 0.9);
+            color: #FFFFFF;
             padding: 5px 10px;
             border-radius: 5px;
             font-size: 11px;
@@ -276,19 +281,19 @@
         }
 
         .lateral-movement-label.permanent:hover {
-            background: rgba(246, 207, 70, 1);
+            background: rgba(0, 140, 209, 1);
             transform: scale(1.05);
         }
 
         /* Lateral movement type colors */
-        .lm-rdp { background: rgba(0, 140, 209, 0.9) !important; color: white !important; }
-        .lm-smb { background: rgba(132, 160, 120, 0.9) !important; color: white !important; }
-        .lm-wmi { background: rgba(255, 107, 107, 0.9) !important; color: white !important; }
-        .lm-psexec { background: rgba(255, 165, 0, 0.9) !important; color: white !important; }
-        .lm-ssh { background: rgba(138, 43, 226, 0.9) !important; color: white !important; }
-        .lm-vpn { background: rgba(0, 191, 255, 0.9) !important; color: white !important; }
-        .lm-powershell { background: rgba(30, 144, 255, 0.9) !important; color: white !important; }
-        .lm-other { background: rgba(128, 128, 128, 0.9) !important; color: white !important; }
+        .lm-rdp { background: rgba(0, 140, 209, 0.9) !important; color: #FFFFFF !important; }
+        .lm-smb { background: rgba(132, 160, 120, 0.9) !important; color: #FFFFFF !important; }
+        .lm-wmi { background: rgba(214, 69, 69, 0.9) !important; color: #FFFFFF !important; }
+        .lm-psexec { background: rgba(246, 207, 70, 0.9) !important; color: #061A23 !important; }
+        .lm-ssh { background: rgba(54, 73, 94, 0.95) !important; color: #FFFFFF !important; }
+        .lm-vpn { background: rgba(200, 201, 199, 0.9) !important; color: #061A23 !important; }
+        .lm-powershell { background: rgba(0, 100, 150, 0.9) !important; color: #FFFFFF !important; }
+        .lm-other { background: rgba(54, 73, 94, 0.7) !important; color: #C8C9C7 !important; }
 
         /* Event navigation panel */
         .event-nav-panel {
@@ -317,7 +322,7 @@
         }
 
         .event-nav-header {
-            color: #F6CF46;
+            color: #FFFFFF;
             font-size: 16px;
             font-weight: 600;
             margin-bottom: 10px;
@@ -347,13 +352,13 @@
         }
 
         .event-nav-item.active {
-            background: rgba(246, 207, 70, 0.3);
-            border-color: #F6CF46;
+            background: rgba(132, 160, 120, 0.3);
+            border-color: #84A078;
         }
 
         .event-nav-item-title {
             font-size: 12px;
-            color: #F6CF46;
+            color: #FFFFFF;
             font-weight: 600;
             margin-bottom: 3px;
         }
@@ -369,8 +374,8 @@
             top: 120px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(246, 207, 70, 0.95);
-            color: #061A23;
+            background: rgba(0, 140, 209, 0.95);
+            color: #FFFFFF;
             padding: 10px 20px;
             border-radius: 20px;
             font-weight: 600;
@@ -421,7 +426,7 @@
         }
 
         .legend h3 {
-            color: #F6CF46;
+            color: #FFFFFF;
             margin-bottom: 15px;
             font-size: 14px;
             text-transform: uppercase;
@@ -495,7 +500,7 @@
         }
 
         .zoom-controls h3 {
-            color: #F6CF46;
+            color: #FFFFFF;
             font-size: 14px;
             margin-bottom: 10px;
             text-align: center;
@@ -572,7 +577,7 @@
         <div class="legend">
             <h3>Legend</h3>
             <div class="legend-item">
-                <div class="legend-icon" style="background: linear-gradient(135deg, #ff0000, #ff6600);"></div>
+                <div class="legend-icon" style="background: linear-gradient(135deg, #D64545, #8E2F2F);"></div>
                 <span>Threat Actor/Malicious</span>
             </div>
             <div class="legend-item">
@@ -584,7 +589,7 @@
                 <span>Clean System</span>
             </div>
             <div class="legend-item">
-                <div class="legend-icon" style="background: #ff0000; border: 2px solid #ff0000;"></div>
+                <div class="legend-icon" style="background: #D64545; border: 2px solid #D64545;"></div>
                 <span>Compromised System</span>
             </div>
             <div class="legend-item">
@@ -592,11 +597,11 @@
                 <span>Beachhead Host</span>
             </div>
             <div class="legend-item">
-                <div class="legend-icon" style="background: #36495E; height: 2px; width: 20px; border-radius: 0;"></div>
+                <div class="legend-icon" style="background: rgba(200, 201, 199, 0.45); height: 2px; width: 20px; border-radius: 0;"></div>
                 <span>Network Connection</span>
             </div>
             <div class="legend-item">
-                <div class="legend-icon" style="background: #ff0000; height: 2px; width: 20px; border-radius: 0; box-shadow: 0 0 5px rgba(255,0,0,0.8);"></div>
+                <div class="legend-icon" style="background: #D64545; height: 2px; width: 20px; border-radius: 0; box-shadow: 0 0 5px rgba(214,69,69,0.8);"></div>
                 <span>Attack Path</span>
             </div>
         </div>
@@ -783,7 +788,7 @@
                 } else {
                     console.error('No hosts data available and no beachhead specified!');
                     document.getElementById('loadingIndicator').textContent = 'Error: No hosts data';
-                    document.getElementById('loadingIndicator').style.color = '#ff0000';
+                    document.getElementById('loadingIndicator').style.color = '#D64545';
                     return;
                 }
             }
@@ -969,8 +974,8 @@
                 strokeColor = '#84A078';
                 strokeWidth = '2';
             } else if (isMalicious) {
-                fillColor = 'rgba(255, 0, 0, 0.2)';
-                strokeColor = '#ff0000';
+                fillColor = 'rgba(214, 69, 69, 0.2)';
+                strokeColor = '#D64545';
                 strokeWidth = '2';
             } else {
                 fillColor = 'rgba(0, 140, 209, 0.2)';
@@ -1032,7 +1037,7 @@
                 maliciousIcon.setAttribute('y', '10');
                 maliciousIcon.setAttribute('text-anchor', 'middle');
                 maliciousIcon.setAttribute('font-size', '28');
-                maliciousIcon.setAttribute('fill', '#ff0000');
+                maliciousIcon.setAttribute('fill', '#D64545');
                 maliciousIcon.textContent = '⚠';
                 nodeGroup.appendChild(maliciousIcon);
             } else if (iconType === 'firewall') {
@@ -1140,7 +1145,7 @@
                 const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
                 circle.setAttribute('r', '25');
                 circle.setAttribute('fill', 'none');
-                circle.setAttribute('stroke', '#ff0000');
+                circle.setAttribute('stroke', '#D64545');
                 circle.setAttribute('stroke-width', '3');
                 
                 // Add animation
@@ -1163,8 +1168,8 @@
                 // Add inner circle
                 const innerCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
                 innerCircle.setAttribute('r', '15');
-                innerCircle.setAttribute('fill', 'rgba(255, 0, 0, 0.3)');
-                innerCircle.setAttribute('stroke', '#ff6600');
+                innerCircle.setAttribute('fill', 'rgba(214, 69, 69, 0.3)');
+                innerCircle.setAttribute('stroke', '#8E2F2F');
                 innerCircle.setAttribute('stroke-width', '2');
                 threatActorElement.appendChild(innerCircle);
                 
@@ -1195,7 +1200,7 @@
                 const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
                 circle.setAttribute('r', '25');
                 circle.setAttribute('fill', 'none');
-                circle.setAttribute('stroke', '#ff0000');
+                circle.setAttribute('stroke', '#D64545');
                 circle.setAttribute('stroke-width', '3');
                 
                 // Add animation
@@ -1256,7 +1261,7 @@
             line.setAttribute('y1', from.y);
             line.setAttribute('x2', to.x);
             line.setAttribute('y2', to.y);
-            line.setAttribute('stroke', isActive ? '#ff0000' : '#36495E');
+            line.setAttribute('stroke', isActive ? '#D64545' : 'rgba(200, 201, 199, 0.35)');
             line.setAttribute('stroke-width', isActive ? '3' : '2');
             line.setAttribute('id', `conn-${fromId}-${toId}`.replace(/[^a-zA-Z0-9\-]/g, '-'));
             
@@ -1317,8 +1322,8 @@
             if (event.sourceHost !== 'External' && nodes[event.sourceHost]) {
                 const sourceNode = nodes[event.sourceHost];
                 if (!compromisedHosts.has(event.sourceHost)) {
-                    sourceNode.circle.setAttribute('fill', 'rgba(255, 0, 0, 0.2)');
-                    sourceNode.circle.setAttribute('stroke', '#ff0000');
+                    sourceNode.circle.setAttribute('fill', 'rgba(214, 69, 69, 0.2)');
+                    sourceNode.circle.setAttribute('stroke', '#D64545');
                     sourceNode.circle.setAttribute('stroke-width', '3');
                     compromisedHosts.add(event.sourceHost);
                 }
@@ -1345,8 +1350,8 @@
                 
                 // Mark destination as compromised after delay
                 setTimeout(() => {
-                    targetNode.circle.setAttribute('fill', 'rgba(255, 0, 0, 0.7)');
-                    targetNode.circle.setAttribute('stroke', '#ff0000');
+                    targetNode.circle.setAttribute('fill', 'rgba(214, 69, 69, 0.7)');
+                    targetNode.circle.setAttribute('stroke', '#D64545');
                     targetNode.circle.setAttribute('stroke-width', '4');
                     compromisedHosts.add(event.destinationHost);
                     console.log('  ✓ Compromised:', event.destinationHost);
@@ -1368,8 +1373,8 @@
                 setTimeout(() => {
                     if (nodes[event.sourceHost]) {
                         const beachheadNode = nodes[event.sourceHost];
-                        beachheadNode.circle.setAttribute('fill', 'rgba(255, 0, 0, 0.7)');
-                        beachheadNode.circle.setAttribute('stroke', '#ff0000');
+                        beachheadNode.circle.setAttribute('fill', 'rgba(214, 69, 69, 0.7)');
+                        beachheadNode.circle.setAttribute('stroke', '#D64545');
                         beachheadNode.circle.setAttribute('stroke-width', '4');
                         compromisedHosts.add(event.sourceHost);
                         console.log('  ✓ Beachhead compromised:', event.sourceHost);
@@ -1383,8 +1388,8 @@
                 if (event.sourceHost !== 'External' && nodes[event.sourceHost]) {
                     const sourceNode = nodes[event.sourceHost];
                     if (!compromisedHosts.has(event.sourceHost)) {
-                        sourceNode.circle.setAttribute('fill', 'rgba(255, 0, 0, 0.2)');
-                        sourceNode.circle.setAttribute('stroke', '#ff0000');
+                        sourceNode.circle.setAttribute('fill', 'rgba(214, 69, 69, 0.2)');
+                        sourceNode.circle.setAttribute('stroke', '#D64545');
                         sourceNode.circle.setAttribute('stroke-width', '3');
                         compromisedHosts.add(event.sourceHost);
                     }
@@ -1402,8 +1407,8 @@
                 } else if (nodes[event.destinationHost]) {
                     setTimeout(() => {
                         const targetNode = nodes[event.destinationHost];
-                        targetNode.circle.setAttribute('fill', 'rgba(255, 0, 0, 0.7)');
-                        targetNode.circle.setAttribute('stroke', '#ff0000');
+                        targetNode.circle.setAttribute('fill', 'rgba(214, 69, 69, 0.7)');
+                        targetNode.circle.setAttribute('stroke', '#D64545');
                         targetNode.circle.setAttribute('stroke-width', '4');
                         compromisedHosts.add(event.destinationHost);
                         console.log('  ✓ Compromised:', event.destinationHost);
@@ -1418,7 +1423,7 @@
             
             let connection = connections[connKey] || connections[reverseKey];
             if (connection) {
-                connection.setAttribute('stroke', '#ff0000');
+                connection.setAttribute('stroke', '#D64545');
                 connection.setAttribute('stroke-width', '3');
                 connection.setAttribute('stroke-dasharray', '10,5');
                 
@@ -1681,8 +1686,8 @@
                         node.circle.setAttribute('stroke', '#F6CF46');
                         node.circle.setAttribute('stroke-width', '3');
                     } else if (node.isMalicious) {
-                        node.circle.setAttribute('fill', 'rgba(255, 0, 0, 0.2)');
-                        node.circle.setAttribute('stroke', '#ff0000');
+                        node.circle.setAttribute('fill', 'rgba(214, 69, 69, 0.2)');
+                        node.circle.setAttribute('stroke', '#D64545');
                         node.circle.setAttribute('stroke-width', '2');
                     } else {
                         node.circle.setAttribute('fill', 'rgba(0, 140, 209, 0.2)');
@@ -1703,7 +1708,7 @@
             
             // Reset connections
             Object.values(connections).forEach(line => {
-                line.setAttribute('stroke', '#36495E');
+                line.setAttribute('stroke', 'rgba(200, 201, 199, 0.35)');
                 line.setAttribute('stroke-width', '2');
                 line.setAttribute('stroke-dasharray', 'none');
                 while (line.firstChild) {
@@ -2071,7 +2076,7 @@
             if (!Array.isArray(timelineEvents)) {
                 console.error('Timeline events is not an array!', typeof timelineEvents, timelineEvents);
                 document.getElementById('loadingIndicator').textContent = 'Error: Invalid timeline data';
-                document.getElementById('loadingIndicator').style.color = '#ff0000';
+                document.getElementById('loadingIndicator').style.color = '#D64545';
                 return;
             }
             
@@ -2079,7 +2084,7 @@
             if (!timelineEvents || timelineEvents.length === 0) {
                 console.error('No timeline events found!');
                 document.getElementById('loadingIndicator').textContent = 'Error: No timeline events found';
-                document.getElementById('loadingIndicator').style.color = '#ff0000';
+                document.getElementById('loadingIndicator').style.color = '#D64545';
                 return;
             }
             
@@ -2098,7 +2103,7 @@
                 if (hosts.length === 0) {
                     console.error('Internal to external scenario but no internal hosts!');
                     document.getElementById('loadingIndicator').textContent = 'Error: No internal hosts for beachhead scenario';
-                    document.getElementById('loadingIndicator').style.color = '#ff0000';
+                    document.getElementById('loadingIndicator').style.color = '#D64545';
                     return;
                 }
             }
@@ -2115,7 +2120,7 @@
             } catch (error) {
                 console.error('Error initializing network:', error);
                 document.getElementById('loadingIndicator').textContent = 'Error: ' + error.message;
-                document.getElementById('loadingIndicator').style.color = '#ff0000';
+                document.getElementById('loadingIndicator').style.color = '#D64545';
             }
         });
     </script>

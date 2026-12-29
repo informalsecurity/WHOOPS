@@ -604,6 +604,10 @@
                 <div class="legend-icon" style="background: #D64545; height: 2px; width: 20px; border-radius: 0; box-shadow: 0 0 5px rgba(214,69,69,0.8);"></div>
                 <span>Attack Path</span>
             </div>
+            <div class="legend-item">
+                <div class="legend-icon" style="height: 0; width: 20px; border-radius: 0; border-top: 3px dotted #D64545;"></div>
+                <span>Proxied Attacker Traffic</span>
+            </div>
         </div>
 
         <div class="summary-mode-indicator" id="summaryModeIndicator">
@@ -634,8 +638,8 @@
         let hosts = {{HOSTS_DATA}};
         let perimeterDevices = {{PERIMETER_DEVICES}};
         let timelineEvents = {{TIMELINE_EVENTS}};
-        const attackScenario = '{{ATTACK_SCENARIO}}';
-        const beachheadHost = '{{BEACHHEAD_HOST}}';
+        const attackScenario = {{ATTACK_SCENARIO}};
+        const beachheadHost = {{BEACHHEAD_HOST}};
         
         // Ensure arrays are actually arrays
         if (!Array.isArray(hosts)) {
@@ -675,6 +679,7 @@
         let permanentLabels = [];
         let selectedHostId = null;
         let hostEventMap = {};
+        let activeProxies = new Set(); // source hosts the attacker is proxying through
         
         // === ZOOM & PAN STATE ===
         let scale = 1;
@@ -1246,6 +1251,99 @@
                     }
                 }
             });
+            
+            activeProxies.forEach(sourceId => drawProxyTunnel(sourceId));
+        }
+        
+        // ========== PROXY (attacker operating through a beachhead) ==========
+        
+        function isProxiedEvent(event) {
+            if (!event || !event.sourceHost || event.sourceHost === 'External') return false;
+            if (event.isProxied === true) return true;
+            return /proxy/i.test(String(event.lateralMovement || ''));
+        }
+        
+        function drawProxyTunnel(sourceId) {
+            const ext = nodes['External'];
+            const src = nodes[sourceId];
+            if (!ext || !src) return null;
+            
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('class', 'proxy-tunnel');
+            line.setAttribute('x1', ext.x);
+            line.setAttribute('y1', ext.y);
+            line.setAttribute('x2', src.x);
+            line.setAttribute('y2', src.y);
+            line.setAttribute('stroke', '#D64545');
+            line.setAttribute('stroke-width', '3');
+            line.setAttribute('stroke-dasharray', '2,7');
+            line.setAttribute('stroke-linecap', 'round');
+            line.setAttribute('opacity', '0.9');
+            
+            // Dots flow from External toward the proxy host
+            const flow = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+            flow.setAttribute('attributeName', 'stroke-dashoffset');
+            flow.setAttribute('values', '9;0');
+            flow.setAttribute('dur', '0.6s');
+            flow.setAttribute('repeatCount', 'indefinite');
+            line.appendChild(flow);
+            
+            document.getElementById('connections-group').appendChild(line);
+            return line;
+        }
+        
+        function startProxy(event) {
+            if (!activeProxies.has(event.sourceHost)) {
+                activeProxies.add(event.sourceHost);
+                drawProxyTunnel(event.sourceHost);
+            }
+            animateProxyPacket(event);
+        }
+        
+        function animateProxyPacket(event) {
+            const ext = nodes['External'];
+            const src = nodes[event.sourceHost];
+            const dst = nodes[event.destinationHost];
+            if (!ext || !src) return;
+            
+            let pathData = `M ${ext.x} ${ext.y} L ${src.x} ${src.y}`;
+            if (dst && event.destinationHost !== event.sourceHost) {
+                pathData += ` L ${dst.x} ${dst.y}`;
+            }
+            const durSec = Math.max(0.6, 1.8 / animationSpeed);
+            
+            const packet = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            packet.setAttribute('r', '7');
+            packet.setAttribute('fill', '#D64545');
+            packet.setAttribute('stroke', '#FFFFFF');
+            packet.setAttribute('stroke-width', '2');
+            packet.setAttribute('class', 'proxy-packet');
+            
+            const motion = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+            motion.setAttribute('path', pathData);
+            motion.setAttribute('dur', `${durSec}s`);
+            motion.setAttribute('begin', 'indefinite');
+            motion.setAttribute('fill', 'freeze');
+            packet.appendChild(motion);
+            mainGroup.appendChild(packet);
+            if (typeof motion.beginElement === 'function') motion.beginElement();
+            
+            // "Operator" label on the External -> proxy host leg
+            const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            label.setAttribute('class', 'proxy-packet');
+            label.setAttribute('x', (ext.x + src.x) / 2);
+            label.setAttribute('y', (ext.y + src.y) / 2 - 10);
+            label.setAttribute('text-anchor', 'middle');
+            label.setAttribute('font-size', '11');
+            label.setAttribute('font-weight', '600');
+            label.setAttribute('fill', '#FFFFFF');
+            label.textContent = `Operator via proxy on ${event.sourceHost}`;
+            mainGroup.appendChild(label);
+            
+            setTimeout(() => {
+                packet.remove();
+                label.remove();
+            }, durSec * 1000 + 1500);
         }
         
         function createSVGConnection(fromId, toId, isActive = false) {
@@ -1285,6 +1383,10 @@
         function animateEvent(event) {
             console.log('Animating event:', event);
             
+            if (isProxiedEvent(event)) {
+                startProxy(event);
+            }
+            
             if (attackScenario === 'external_to_perimeter') {
                 animateExternalToPerimeter(event);
             } else if (attackScenario === 'internal_to_external') {
@@ -1301,10 +1403,11 @@
         function animateExternalToPerimeter(event) {
             console.log('Animating external_to_perimeter event:', event);
             console.log('  Source:', event.sourceHost, '→ Destination:', event.destinationHost);
+            const proxied = isProxiedEvent(event);
             
             // First, move threat actor to the SOURCE position (if it's not External)
             // This ensures the actor is at the correct starting point for the attack
-            if (event.sourceHost !== 'External' && nodes[event.sourceHost] && threatActorElement) {
+            if (!proxied && event.sourceHost !== 'External' && nodes[event.sourceHost] && threatActorElement) {
                 const sourceNode = nodes[event.sourceHost];
                 console.log('  Moving threat actor to source:', event.sourceHost);
                 
@@ -1339,8 +1442,10 @@
                 console.log('  Moving threat actor to destination:', event.destinationHost);
                 
                 // Smooth transition to new position (after the small delay above)
+                // When proxying, the attacker is still operating from External
+                const anchor = (proxied && nodes['External']) ? nodes['External'] : targetNode;
                 setTimeout(() => {
-                    threatActorElement.setAttribute('transform', `translate(${targetNode.x}, ${targetNode.y})`);
+                    threatActorElement.setAttribute('transform', `translate(${anchor.x}, ${anchor.y})`);
                 }, 100);
                 
                 // Show lateral movement method if exists
@@ -1517,7 +1622,12 @@
             // Path section
             html += '<div class="event-section">';
             html += '<h3>Attack Path</h3>';
-            html += `<p>${escapeHtml(event.sourceHost)} → ${escapeHtml(event.destinationHost)}</p>`;
+            if (isProxiedEvent(event)) {
+                html += `<p>External ⇢ ${escapeHtml(event.sourceHost)} (proxy) → ${escapeHtml(event.destinationHost)}</p>`;
+                html += `<p><strong>Operator location:</strong> External, traffic proxied through ${escapeHtml(event.sourceHost)}</p>`;
+            } else {
+                html += `<p>${escapeHtml(event.sourceHost)} → ${escapeHtml(event.destinationHost)}</p>`;
+            }
             if (event.lateralMovement) {
                 html += `<p><strong>Method:</strong> ${escapeHtml(event.lateralMovement)}</p>`;
             }
@@ -1648,6 +1758,9 @@
             if (event.details || event.tools || event.files) {
                 delay += 2000 / animationSpeed;
             }
+            if (isProxiedEvent(event)) {
+                delay += 1000 / animationSpeed;
+            }
             
             setTimeout(() => {
                 if (isPlaying) {
@@ -1668,6 +1781,8 @@
             isPlaying = false;
             currentEventIndex = 0;
             compromisedHosts.clear();
+            activeProxies.clear();
+            document.querySelectorAll('.proxy-tunnel, .proxy-packet').forEach(el => el.remove());
             
             document.getElementById('playBtn').style.display = 'inline-block';
             document.getElementById('pauseBtn').style.display = 'none';
